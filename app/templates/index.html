@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriPredict | Smart Agriculture</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="brand">🌿 AgriPredict</div>
+        <span>SMART AGRICULTURE PLATFORM</span>
+    </header>
+
+    <main class="hero">
+
+        <section class="intro">
+            <span class="tag">AI-POWERED AGRICULTURE</span>
+
+            <h1>Predict Today.<br><span>Grow Tomorrow.</span></h1>
+
+            <p>
+                Make smarter farming decisions with machine learning.
+                Estimate crop yield using agricultural and environmental data.
+            </p>
+
+            <div class="features">
+                <span>✓ Random Forest ML</span>
+                <span>✓ Data-driven insights</span>
+                <span>✓ Instant prediction</span>
+            </div>
+        </section>
+
+        <section class="form-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Crop Yield Predictor</h2>
+                    <p>Enter your farm details with the correct units</p>
+                </div>
+                <span class="leaf">🌱</span>
+            </div>
+
+            <form method="POST">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Crop Name</label>
+                        <select name="crop" required>
+                            <option value="">Select Crop</option>
+                            {% for crop in crops %}
+                            <option value="{{ crop }}">{{ crop }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Crop Year</label>
+                        <input type="number" name="year" placeholder="e.g. 2020" min="1997" max="2020" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Season</label>
+                        <select name="season" required>
+                            <option value="">Select Season</option>
+                            {% for season in seasons %}
+                            <option value="{{ season }}">{{ season }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>State</label>
+                        <select name="state" required>
+                            <option value="">Select State</option>
+                            {% for state in states %}
+                            <option value="{{ state }}">{{ state }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Cultivated Area (hectares)</label>
+                        <input type="number" step="any" name="area" placeholder="e.g. 1000 ha" min="0.000001" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Annual Rainfall (mm)</label>
+                        <input type="number" step="any" name="rainfall" placeholder="e.g. 1200 mm" min="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Fertilizer Used (kg)</label>
+                        <input type="number" step="any" name="fertilizer" placeholder="e.g. 50000 kg" min="0" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Pesticide Used (kg)</label>
+                        <input type="number" step="any" name="pesticide" placeholder="e.g. 1000 kg" min="0" required>
+                    </div>
+
+                </div>
+
+                <p class="unit-note">
+                    Please enter total fertilizer and pesticide quantities
+                    in kilograms, not kilograms per hectare.
+                </p>
+
+                <button type="submit">
+                    Predict Crop Yield <span>→</span>
+                </button>
+
+            </form>
+
+            {% if prediction is not none %}
+            <div class="result">
+                <span>🌾 PREDICTED CROP YIELD</span>
+                <h2>{{ prediction }}</h2>
+                <p>Predicted yield in the dataset's original recorded units.</p>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>AgriPredict · Smart Agriculture & Machine Learning Project</p>
+    </footer>
+
+</body>
+
+</html>
