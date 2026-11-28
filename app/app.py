@@ -21,8 +21,11 @@ def home():
 
     prediction = None
     error = None
+    form_data = {}
 
     if request.method == "POST":
+
+        form_data = request.form.to_dict()
 
         try:
             crop = request.form["crop"]
@@ -69,7 +72,8 @@ def home():
         error=error,
         crops=crops,
         seasons=seasons,
-        states=states
+        states=states,
+        form_data=form_data
     )
 
 
