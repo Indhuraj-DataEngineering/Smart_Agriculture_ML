@@ -281,3 +281,31 @@ footer {
     line-height: 1.6;
     margin-top: 15px;
 }
+
+
+
+.form-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.form-buttons button {
+    flex: 1;
+}
+
+.clear-button {
+    background: transparent;
+    color: #2d6a4f;
+    border: 1px solid #2d6a4f;
+    cursor: pointer;
+}
+
+.clear-button:hover {
+    background: #e8f5e9;
+}
+
+@media (max-width: 600px) {
+    .form-buttons {
+        flex-direction: column;
+    }
+}
