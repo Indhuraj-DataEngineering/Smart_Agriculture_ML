@@ -45,7 +45,7 @@
                 <span class="leaf">🌱</span>
             </div>
 
-            <form method="POST">
+            <form method="POST" id="predictionForm">
 
                 <div class="form-grid">
 
@@ -127,14 +127,22 @@
                     in kilograms, not kilograms per hectare.
                 </p>
 
-                <button type="submit">
-                    Predict Crop Yield <span>→</span>
-                </button>
+                <div class="form-buttons">
+
+                    <button type="submit">
+                        Predict Crop Yield <span>→</span>
+                    </button>
+
+                    <button type="button" class="clear-button" onclick="clearForm()">
+                        Clear All
+                    </button>
+
+                </div>
 
             </form>
 
             {% if prediction is not none %}
-            <div class="result">
+            <div class="result" id="predictionResult">
                 <span>🌾 PREDICTED CROP YIELD</span>
                 <h2>{{ prediction }} t/ha</h2>
                 <p>Estimated crop yield in tonnes per hectare.</p>
@@ -142,7 +150,7 @@
             {% endif %}
 
             {% if error %}
-            <div class="error">{{ error }}</div>
+            <div class="error" id="errorMessage">{{ error }}</div>
             {% endif %}
 
         </section>
@@ -152,6 +160,32 @@
     <footer>
         <p>AgriPredict · Smart Agriculture & Machine Learning Project</p>
     </footer>
+
+    <script>
+        function clearForm() {
+
+            const form = document.getElementById("predictionForm");
+
+            form.querySelectorAll("input").forEach(input => {
+                input.value = "";
+            });
+
+            form.querySelectorAll("select").forEach(select => {
+                select.selectedIndex = 0;
+            });
+
+            const prediction = document.getElementById("predictionResult");
+            const error = document.getElementById("errorMessage");
+
+            if (prediction) {
+                prediction.style.display = "none";
+            }
+
+            if (error) {
+                error.style.display = "none";
+            }
+        }
+    </script>
 
 </body>
 
